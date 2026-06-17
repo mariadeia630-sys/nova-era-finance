@@ -332,6 +332,35 @@ Sistema pronto.
 
 <div class="caixa">
 
+<div class="robo-vendas">
+    <h2>🤖 Robô de Vendas Nova Era</h2>
+    <p>Status: <span id="status">Desativado</span></p>
+
+    <button onclick="ativarNotificacoes()">
+        🔔 Ativar notificações
+    </button>
+</div>
+
+<script>
+function ativarNotificacoes() {
+    if ("Notification" in window) {
+        Notification.requestPermission().then(function(permissao) {
+            if (permissao === "granted") {
+                document.getElementById("status").innerHTML = "Ativado ✅";
+
+                new Notification("Nova venda realizada!", {
+                    body: "Você recebeu uma nova venda no Nova Era Finance 💰"
+                });
+            } else {
+                alert("Permissão de notificações negada.");
+            }
+        });
+    } else {
+        alert("Seu navegador não suporta notificações.");
+    }
+}
+</script>
+  
 <h2>📊 Vendas por mês</h2>
 
 <div class="lista">
