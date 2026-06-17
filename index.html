@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nova Era Finance Premium</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#07111f;
+color:white;
+}
+
+#bloqueio,
+#login{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+#bloqueio{
+background:linear-gradient(135deg,#06152d,#0d2347);
+}
+
+.logo{
+font-size:60px;
+}
+
+.relogio{
+font-size:45px;
+margin:15px;
+}
+
+.caixa{
+background:#111827;
+padding:18px;
+border-radius:18px;
+margin:12px;
+}
+
+input{
+width:100%;
+padding:12px;
+border:none;
+border-radius:12px;
+margin-top:10px;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:12px;
+background:#2563eb;
+color:white;
+}
+
+#login{
+display:none;
+}
+
+#app{
+display:none;
+padding-bottom:90px;
+}
+
+.tela{
+display:none;
+padding:15px;
+}
+
+.tela.ativa{
+display:block;
+}
+
+.titulo{
+background:#020817;
+padding:15px;
+text-align:center;
+font-size:22px;
+}
+
+.valor{
+font-size:30px;
+font-weight:bold;
+color:#22c55e;
+}
+
+.lista{
+background:#020817;
+padding:12px;
+border-radius:12px;
+margin-top:10px;
+}
+
+#menu{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+height:75px;
+background:#020817;
+display:flex;
+justify-content:space-around;
+align-items:center;
+border-top:1px solid #1e293b;
+}
+
+#menu button{
+background:none;
+border:none;
+color:white;
+font-size:11px;
+width:20%;
+}
+
+</style>
+</head>
+<body>
+<!-- BLOQUEIO -->
+
+<div id="bloqueio">
+
+<div class="logo">💎</div>
+
+<h1>Nova Era Finance</h1>
+
+<div class="relogio" id="hora">00:00</div>
+
+<button onclick="abrirLogin()">Desbloquear</button>
+
+</div>
+
+
+<!-- LOGIN -->
+
+<div id="login">
+
+<div class="caixa">
+
+<h2>Acessar Conta</h2>
+
+<input id="usuario" placeholder="Usuário">
+
+<input id="senha" type="password" placeholder="Senha">
+
+<button onclick="entrar()">Entrar</button>
+
+<p id="erro" style="color:#ff5555;margin-top:10px;"></p>
+
+</div>
+
+</div>
+
+
+<!-- APP -->
+
+<div id="app">
+
+<div class="titulo">
+💎 Nova Era Finance Premium
+</div>
+
+
+<!-- SALDO -->
+
+<div class="tela ativa" id="saldo">
+
+<div class="caixa">
+<h2>💰 Saldo Disponível</h2>
+<div class="valor" id="saldoValor">
+R$ 20.000
+</div>
+</div>
+
+<div class="caixa">
+<h2>📈 Faturamento Total</h2>
+<div class="valor" id="faturamento">
+R$ 50.000
+</div>
+</div>
+
+<div class="caixa">
+<h2>📢 Gasto com Anúncios</h2>
+<div class="valor">
+R$ 21.763
+</div>
+</div>
+
+<div class="caixa">
+<h2>🏆 Lucro</h2>
+<div class="valor" id="lucro">
+R$ 20.000
+</div>
+</div>
+
+<div class="caixa">
+<h2>👥 Clientes</h2>
+<div class="valor" id="clientes">
+5.000
+</div>
+</div>
+
+</div>
+
+<div class="caixa">
+
+<h2>📈 Vendas por mês</h2>
+
+<canvas id="graficoVendas"></canvas>
+
+</div>
+
+
+<!-- SAQUE -->
+
+<div class="tela" id="saque">
+
+<div class="caixa">
+
+<h2>💸 Solicitar Saque</h2>
+
+<input id="nomeSaque" placeholder="Nome">
+
+<input id="pixSaque" placeholder="Chave PIX">
+
+<input id="valorSaque" type="number" placeholder="Valor">
+
+<button onclick="solicitarSaque()">
+Confirmar Saque
+</button>
+
+<div class="lista" id="historicoSaques">
+Nenhum saque realizado.
+</div>
+
+</div>
+
+</div>
+
+
+<!-- CARTÃO -->
+
+<div class="tela" id="cartao">
+
+<div class="caixa">
+
+<h2>💳 Nova Era Black</h2>
+
+<div style="
+background:linear-gradient(135deg,#111,#444);
+padding:20px;
+border-radius:20px;
+margin-top:15px;">
+
+<h3>NOVA ERA BLACK</h3>
+
+<p>**** **** 4902 7007</p>
+
+<p>Titular: novaera7</p>
+
+<p>Validade: 07/30</p>
+
+</div>
+
+<h3 style="margin-top:15px;">
+Limite Disponível
+</h3>
+
+<div class="valor" id="limiteCartao">
+R$ 100.000
+</div>
+
+<button onclick="comprarCartao(200)">
+Mercado R$ 200
+</button>
+
+<button onclick="comprarCartao(1500)">
+Eletrônicos R$ 1.500
+</button>
+
+<button onclick="comprarCartao(5000)">
+Viagem R$ 5.000
+</button>
+
+<div class="lista" id="fatura">
+Nenhuma compra realizada.
+</div>
+
+</div>
+
+</div>
+
+
+<!-- VENDAS -->
+
+<div class="tela" id="vendas">
+
+<div class="caixa">
+
+<h2>📈 Central de Vendas</h2>
+
+<button onclick="vender(500)">
+Venda R$ 500
+</button>
+
+<button onclick="vender(1000)">
+Venda R$ 1.000
+</button>
+
+<button onclick="vender(5000)">
+Venda Premium R$ 5.000
+</button>
+
+<div class="lista" id="historicoVendas">
+Sistema pronto.
+</div>
+
+</div>
+
+<div class="caixa">
+
+<h2>📊 Vendas por mês</h2>
+
+<div class="lista">
+
+Jan ███ R$ 15.000<br>
+Fev █████ R$ 22.000<br>
+Mar ███████ R$ 30.000<br>
+Abr █████████ R$ 38.000<br>
+Mai ███████████ R$ 45.000<br>
+Jun █████████████ R$ 50.000
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- CONTA-->
+
+<<div class="tela" id="conta">
+
+<div class="caixa">
+
+<h2>👤 Minha Conta</h2>
+
+<p>Usuário: novaera7</p>
+
+<button onclick="ativarNotificacao()">
+🔔 Ativar notificações
+</button>
+
+<button onclick="sairConta()">
+🚪 Sair da conta
+</button>
+
+<div class="lista">
+Conta ativa.
+</div>
+
+</div>
+
+</div>
+<!-- MENU INFERIOR -->
+
+<div id="menu">
+
+<button onclick="abrirTela('saldo')">
+💰<br>Saldo
+</button>
+
+<button onclick="abrirTela('saque')">
+💸<br>Saque
+</button>
+
+<button onclick="abrirTela('cartao')">
+💳<br>Cartão
+</button>
+
+<button onclick="abrirTela('vendas')">
+📈<br>Vendas
+</button>
+
+<button onclick="abrirTela('conta')">
+👤<br>Conta
+</button>
+
+</div>
+
+
+<script>
+
+// LOGIN
+
+let usuarioSistema = "novaera7";
+let senhaSistema = "4902";
+
+
+// DADOS
+
+let saldo = 20000;
+let faturamento = 50000;
+let lucro = 20000;
+let clientes = 5000;
+let limiteCartao = 100000;
+
+
+// RELÓGIO
+
+setInterval(() => {
+
+let agora = new Date();
+
+document.getElementById("hora").innerHTML =
+agora.toLocaleTimeString("pt-BR",{
+hour:"2-digit",
+minute:"2-digit"
+});
+
+},1000);
+
+
+// ABRIR LOGIN
+
+function abrirLogin(){
+
+document.getElementById("bloqueio").style.display = "none";
+
+document.getElementById("login").style.display = "flex";
+
+}
+
+
+// LOGIN
+
+function entrar(){
+
+let usuario =
+document.getElementById("usuario").value;
+
+let senha =
+document.getElementById("senha").value;
+
+if(usuario === usuarioSistema &&
+senha === senhaSistema){
+
+document.getElementById("login").style.display = "none";
+
+document.getElementById("app").style.display = "block";
+
+}else{
+
+document.getElementById("erro").innerHTML =
+"Usuário ou senha incorretos";
+
+}
+
+}
+
+
+// TROCAR TELA
+
+function abrirTela(nome){
+
+document.querySelectorAll(".tela")
+.forEach(tela => tela.classList.remove("ativa"));
+
+document.getElementById(nome)
+.classList.add("ativa");
+
+}
+
+
+// ATUALIZAR
+
+function atualizarDados(){
+
+document.getElementById("saldoValor").innerHTML =
+"R$ " + saldo.toLocaleString("pt-BR");
+
+document.getElementById("faturamento").innerHTML =
+"R$ " + faturamento.toLocaleString("pt-BR");
+
+document.getElementById("lucro").innerHTML =
+"R$ " + lucro.toLocaleString("pt-BR");
+
+document.getElementById("clientes").innerHTML =
+clientes.toLocaleString("pt-BR");
+
+document.getElementById("limiteCartao").innerHTML =
+"R$ " + limiteCartao.toLocaleString("pt-BR");
+
+}
+
+
+// VENDER
+
+function vender(valor){
+
+saldo += valor;
+faturamento += valor;
+lucro += Math.floor(valor * 0.40);
+
+clientes += Math.floor(Math.random() * 5) + 1;
+
+atualizarDados();
+
+document.getElementById("historicoVendas").innerHTML +=
+"<br>📈 Venda realizada: R$ " + valor;
+
+if(Notification.permission === "granted"){
+
+new Notification("Nova venda!",{
+body:"Venda de R$ " + valor
+});
+
+}
+
+}
+
+
+// SAQUE
+
+function solicitarSaque(){
+
+let valor =
+Number(document.getElementById("valorSaque").value);
+
+let nome =
+document.getElementById("nomeSaque").value;
+
+if(!nome || valor <= 0){
+
+alert("Preencha os campos");
+return;
+
+}
+
+if(valor > saldo){
+
+alert("Saldo insuficiente");
+return;
+
+}
+
+saldo -= valor;
+
+atualizarDados();
+
+document.getElementById("historicoSaques").innerHTML +=
+"<br>💸 Saque de R$ " +
+valor +
+" solicitado por " +
+nome;
+
+}
+
+
+// CARTÃO
+
+function comprarCartao(valor){
+
+if(valor > limiteCartao){
+
+alert("Limite insuficiente");
+return;
+
+}
+
+limiteCartao -= valor;
+
+atualizarDados();
+
+document.getElementById("fatura").innerHTML +=
+"<br>💳 Compra de R$ " + valor;
+
+}
+
+
+// COMPRAR
+
+function comprarProduto(produto, valor){
+
+if(valor > saldo){
+
+alert("Saldo insuficiente");
+return;
+
+}
+
+saldo -= valor;
+
+atualizarDados();
+
+document.getElementById("historicoCompras").innerHTML +=
+"<br>🛒 " + produto +
+" - R$ " + valor;
+
+}
+
+
+// NOTIFICAÇÕES
+
+Notification.requestPermission();
+
+
+// ROBÔ DE VENDAS
+
+setInterval(() => {
+
+let valor =
+Math.floor(Math.random() * 4500) + 500;
+
+vender(valor);
+
+},15000);
+
+
+// INICIAR
+
+atualizarDados();
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const ctx =
+document.getElementById('graficoVendas');
+
+new Chart(ctx, {
+
+type: 'line',
+
+data: {
+
+labels: [
+'Jan',
+'Fev',
+'Mar',
+'Abr',
+'Mai',
+'Jun'
+],
+
+datasets: [{
+
+label: 'Vendas',
+
+data: [
+15000,
+22000,
+30000,
+38000,
+45000,
+50000
+],
+
+tension: 0.4,
+
+fill: true
+
+}]
+
+},
+
+options: {
+
+responsive: true,
+
+plugins: {
+
+legend: {
+
+labels: {
+
+color: 'white'
+
+}
+
+}
+
+},
+
+scales: {
+
+x: {
+
+ticks: {
+
+color: 'white'
+
+}
+
+},
+
+y: {
+
+ticks: {
+
+color: 'white'
+
+}
+
+}
+
+}
+
+}
+
+});
+
+</script>
+</body>
+</html>
